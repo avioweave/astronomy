@@ -1,0 +1,42 @@
+{
+  "name": "@avioweave/astronomy",
+  "version": "0.1.0",
+  "description": "AvioWeave Astronomy: an accurate night sky for three.js: stars placed for any time and place, Sun, Moon with phases, planets, comets, the Milky Way, constellation lines, eclipses, aurora, meteor showers and satellite passes, plus telescopes you can look through (with tracking) and backyard, dome and park observatories. Part of the AvioWeave family.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./astro": "./src/astro.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE",
+    "LICENSES/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser-demo.mjs",
+    "vendor": "node scripts/vendor.mjs"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "satellite.js": "7.2.0"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  },
+  "keywords": ["avioweave", "three", "threejs", "astronomy", "planetarium", "night-sky", "stars", "ephemeris", "constellations", "eclipse", "aurora", "meteors", "satellites", "telescope", "observatory", "flight-simulator"],
+  "author": "Lewis Moten",
+  "license": "MIT",
+  "homepage": "https://avioweave.github.io/astronomy/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avioweave/astronomy.git"
+  },
+  "private": true
+}
