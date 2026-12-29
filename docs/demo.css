@@ -1,0 +1,13 @@
+body { margin: 0; background: #000; color: #dedede; font: 14px/1.4 sans-serif; overflow: hidden; }
+#scene { display: block; width: 100vw; height: 100vh; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  background: rgba(10, 14, 22, 0.88); padding: 8px 10px; backdrop-filter: blur(4px); }
+.bar .home { display: inline-flex; margin-right: 4px; }
+.bar .title { color: #fff; margin-right: 10px; }
+.bar a { color: #6ec1ff; }
+.bar label { display: inline-flex; align-items: center; gap: 4px; }
+.bar select, .bar input[type=range], .bar input[type=datetime-local] { background: #182030; color: #dedede; border: 1px solid #334; border-radius: 4px; }
+#stats { position: fixed; top: 8px; left: 8px; background: rgba(10,14,22,0.7); padding: 6px 10px; border-radius: 6px; font-size: 12px; white-space: pre; }
+.nogl:not([hidden]) { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; color: #fff; }
+button { background: #223049; color: #dedede; border: 1px solid #334; border-radius: 4px; padding: 3px 8px; cursor: pointer; }
+button:hover { background: #2b3c5c; }

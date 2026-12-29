@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AvioWeave Astronomy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An accurate night sky for three.js: stars, Sun, Moon, planets, comets, the Milky Way, constellations, eclipses, aurora, meteors and satellites.">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/",
+  "astronomy-engine": "./vendor/astronomy-engine/astronomy.js",
+  "satellite.js": "./vendor/satellite.js/index.js"
+} }</script>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="The night sky"></canvas>
+<p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the sky can't be shown.</p>
+<output id="stats"></output>
+<form class="bar" id="bar" onsubmit="return false">
+  <a class="home" href="https://avioweave.github.io/" title="AvioWeave: all libraries and apps"><img src="brand/avioweave-icon-rounded.svg" width="22" height="22" alt="AvioWeave"></a>
+  <strong class="title"><a href="https://github.com/avioweave/astronomy#readme" title="How to use it">AvioWeave Astronomy</a></strong>
+  <label>Time <input type="datetime-local" id="time"></label>
+  <label>Speed <input type="range" id="speed" min="-4" max="5" step="1" value="0"></label>
+  <button id="nowBtn">Now</button>
+  <label>Place <select id="place">
+    <option value="kfrr">Front Royal, VA (KFRR)</option>
+    <option value="eq">Equator</option>
+    <option value="north">Arctic (69N)</option>
+  </select></label>
+  <label>Bortle <input type="range" id="bortle" min="1" max="9" step="1" value="4"></label>
+  <label><input type="checkbox" id="showLines" checked> Constellations</label>
+  <label><input type="checkbox" id="showAsterisms"> Asterisms</label>
+  <label><input type="checkbox" id="showSats"> Satellites</label>
+  <label>Event <select id="event">
+    <option value="">(none)</option>
+    <option value="eclipse2024">2024-04-08 total solar eclipse</option>
+    <option value="eclipse2026">2026-08-12 total solar eclipse</option>
+    <option value="lunar2025">2025-03-14 total lunar eclipse</option>
+    <option value="perseids">2026 Perseids peak</option>
+    <option value="aurora">May 2024 Kp 9 aurora</option>
+    <option value="iss">ISS pass (now, this place)</option>
+    <option value="telescope">Telescope view</option>
+  </select></label>
+</form>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
