@@ -2,6 +2,9 @@
 
 # AvioWeave Astronomy
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 An accurate night sky for three.js: stars placed for any time and place, the Sun, a phase-correct Moon, the
 planets, comets, the Milky Way, constellation lines and labels, eclipses, aurora, meteor showers and satellite
 passes, plus simple telescope (Dobsonian, GEM refractor, SCT fork) and observatory (roll-off-roof shed, dome, park)
