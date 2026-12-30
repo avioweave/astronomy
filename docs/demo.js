@@ -67,8 +67,9 @@ function applyEvent(name) {
   else if (name === 'telescope') { set(new Date(), KFRR); camera.fov = 2; camera.updateProjectionMatrix(); }
 }
 
-const clock = new THREE.Clock();
+const clock = new THREE.Timer();
 function frame() {
+  clock.update();
   const dt = clock.getDelta();
   if (clockRunning) {
     const stepsPerSec = [0.0166, 1, 10, 60, 1800, 86400 / 24][Number(ui.speed.value) + 2] ?? 1;
