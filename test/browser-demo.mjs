@@ -23,6 +23,23 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
 await page.goto(base + '/docs/', { waitUntil: 'load' });
+// Sanity-check this is actually OUR demo before trusting anything below --
+// window.demo is a convention shared by several AvioWeave repos' own demos
+// (different schema/renderer each), so a stale/wrong server on `base`
+// (e.g. a leftover static server from an unrelated repo still listening on
+// the default port) would otherwise silently run every check against the
+// WRONG page's window.demo and report misleading "canvas fully black"
+// failures that look like a real app bug but are actually just "we never
+// loaded this repo's page" (confirmed hitting this exact failure mode
+// during the 2027-01-01 cross-audit).
+const title = await page.title();
+if (!title.includes('AvioWeave Astronomy')) {
+  throw new Error(
+    `test/browser-demo.mjs: page at ${base}/docs/ is not this repo's demo ` +
+      `(document.title was "${title}", expected it to include "AvioWeave Astronomy"). ` +
+      `Check you passed the right baseUrl / started the right static server.`,
+  );
+}
 await page.waitForFunction(() => window.demo, null, { timeout: 120000 });
 await page.evaluate(() => window.demo.pause());
 
